@@ -715,5 +715,11 @@ addEventListener('scroll', function(){
 }, { passive: true });
 })();
 </script>
+<!-- Marca de agua demo: ligera y visible, no bloquea clics (WhatsApp funciona) -->
+<style>
+#castle-watermark{position:fixed;inset:-20%;z-index:9990;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-18deg)}
+#castle-watermark span{font-family:Archivo,Arial,sans-serif;font-weight:900;letter-spacing:.18em;font-size:clamp(22px,5vw,54px);color:rgba(255,255,255,.16);text-shadow:0 1px 0 rgba(0,0,0,.28),0 0 18px rgba(0,0,0,.18);white-space:nowrap;padding:6vh 4vw;user-select:none}
+</style>
+<div id="castle-watermark" aria-hidden="true"><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span><span>DEMO · CASTLE CREATIVE</span></div>
 </body>
 </html>
