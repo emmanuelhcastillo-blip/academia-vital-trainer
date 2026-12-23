@@ -229,9 +229,14 @@ form{display:flex;flex-direction:column;gap:8px;background:rgba(244,241,230,.05)
 form .btn{margin-top:30px;justify-content:center;width:100%;padding:21px}
 .form-note{margin-top:14px;font-size:12.5px;color:rgba(244,241,230,.6);text-align:center;line-height:1.6}
 footer{background:var(--ink);padding:64px var(--pad) calc(34px + env(safe-area-inset-bottom));overflow:clip}
-.foot-big{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.035em;font-size:clamp(64px,13.5vw,220px);white-space:nowrap}
+/* marquee tipográfico del footer: loop continuo, sin corte */
+.foot-marquee{overflow:hidden;margin:0 calc(-1 * var(--pad));-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.foot-track{display:flex;width:max-content;animation:footmq 26s linear infinite;will-change:transform}
+.foot-big{font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.035em;font-size:clamp(64px,13.5vw,220px);white-space:nowrap;padding-right:.38em}
 .foot-big .out{color:transparent;-webkit-text-stroke:2px rgba(244,241,230,.5)}
 .foot-big b{color:var(--lime)}
+.foot-big .foot-sep{color:var(--lime);font-size:.32em;vertical-align:.55em;padding-left:.55em}
+@keyframes footmq{to{transform:translateX(-50%)}}
 .foot-bar{display:flex;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:42px;padding-top:26px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.8;color:rgba(244,241,230,.62)}
 .wa-float{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:140;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
 .wa-float:hover{transform:translateY(-3px) scale(1.05)}
@@ -255,7 +260,7 @@ footer{background:var(--ink);padding:64px var(--pad) calc(34px + env(safe-area-i
   .nav-cta{padding:10px 14px;font-size:10.5px}
   .foot-big{font-size:14vw}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.manifesto .w{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.manifesto .w{opacity:1}.foot-track{animation:none!important;transform:none!important}.foot-marquee{-webkit-mask-image:none;mask-image:none}}
 </style>
 </head>
 <body>
@@ -436,7 +441,7 @@ footer{background:var(--ink);padding:64px var(--pad) calc(34px + env(safe-area-i
 </section>
 
 <footer>
-  <div class="foot-big"><span class="out">VITAL</span> <b>TRAINER</b></div>
+  <div class="foot-marquee" aria-hidden="true"><div class="foot-track"><div class="foot-big"><span class="out">VITAL</span> <b>TRAINER</b><span class="foot-sep">✦</span></div><div class="foot-big"><span class="out">VITAL</span> <b>TRAINER</b><span class="foot-sep">✦</span></div><div class="foot-big"><span class="out">VITAL</span> <b>TRAINER</b><span class="foot-sep">✦</span></div><div class="foot-big"><span class="out">VITAL</span> <b>TRAINER</b><span class="foot-sep">✦</span></div></div></div>
   <div class="foot-bar">
     <span>© Academia Vital Trainer — Boa Vista</span>
     <span class="serif" style="font-size:17px;text-transform:none;letter-spacing:0">saúde a cada movimento</span>
@@ -698,9 +703,6 @@ gsap.utils.toArray('.par').forEach(function(img){
 gsap.to('#manifestoText .w', { opacity: 1, stagger: 0.06, ease: 'none',
   scrollTrigger: { trigger: '.manifesto', start: 'top 78%', end: 'bottom 55%', scrub: true } });
 
-/* footer tipográfico entra */
-gsap.from('.foot-big', { xPercent: 4, opacity: 0.25, ease: 'none',
-  scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'top 45%', scrub: true } });
 
 addEventListener('load', function(){ ScrollTrigger.refresh(); });
 
